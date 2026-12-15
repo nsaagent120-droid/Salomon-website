@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nsaagent120-droid.github.io/Salomon-website/sitemap.xml
