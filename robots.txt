@@ -1,4 +1,9 @@
+# SALOMON — robots.txt
+# Toutes les pages publiques sont indexables.
+Sitemap: https://nsaagent120-droid.github.io/Salomon-website/sitemap.xml
+
 User-agent: *
 Allow: /
 
-Sitemap: https://nsaagent120-droid.github.io/Salomon-website/sitemap.xml
+# Pages techniques sans intérêt pour les moteurs
+Disallow: /404.html

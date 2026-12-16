@@ -1,135 +1,362 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SALOMON | Embedded Systems Security Research & Consulting</title>
-  <meta name="description" content="SALOMON provides embedded systems, firmware and low-level cybersecurity research, security assessment and consulting services.">
-  <meta name="theme-color" content="#080D16">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="SALOMON | Embedded Systems Security">
-  <meta property="og:description" content="Securing the devices that power our world.">
-  <meta property="og:url" content="https://nsaagent120-droid.github.io/Salomon-website/">
-  <meta property="og:image" content="https://nsaagent120-droid.github.io/Salomon-website/assets/images/og-image.svg">
-  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/main.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SALOMON — Audit firmware, conformité CRA et reverse engineering</title>
+<meta name="description" content="SALOMON, groupe Citadel : audit de firmware, SBOM réel, corrélation CVE hors ligne, intrusion autorisée et reverse engineering sur systèmes embarqués, industriels et objets connectés.">
+<meta name="theme-color" content="#0a1d33">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="SALOMON">
+<meta property="og:title" content="SALOMON — La sécurité du firmware, prouvée, pas promise">
+<meta property="og:description" content="Audit firmware, SBOM réel, CVE hors ligne, intrusion autorisée et reverse engineering. Preuves datées et hachées, analyse 100 % locale.">
+<meta property="og:image" content="assets/logo.svg">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "SALOMON",
+  "alternateName": "SALOMON — Groupe Citadel",
+  "description": "Cybersécurité firmware, conformité CRA et recherche bas niveau.",
+  "email": "salomon.research@gmail.com",
+  "telephone": ["+33146642975", "+33148667185"],
+  "areaServed": "FR",
+  "knowsAbout": ["sécurité firmware", "conformité CRA", "reverse engineering", "systèmes embarqués", "SBOM"]
+}
+</script>
+<link rel="canonical" href="https://nsaagent120-droid.github.io/Salomon-website/">
+<meta property="og:url" content="https://nsaagent120-droid.github.io/Salomon-website/">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="container nav-wrap">
-      <a class="brand" href="index.html" aria-label="SALOMON home">
-        <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 4 42 14v20L24 44 6 34V14Z" stroke="currentColor" stroke-width="2"/><path d="M24 13v22M15 18l18 12M33 18 15 30" stroke="currentColor" stroke-width="1.5"/><circle cx="24" cy="24" r="5" fill="#080D16" stroke="currentColor" stroke-width="2"/></svg>
-        <span>SALOMON</span>
-      </a>
-      <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="services.html">Services</a>
-        <a href="research.html">Research</a>
-        <a href="compliance.html">Compliance</a>
-        <a href="about.html">About</a>
-        <a class="nav-cta" href="contact.html">Contact</a>
-      </nav>
-    </div>
-  </header>
+<a class="skip-link" href="#main">Aller au contenu</a>
 
-  <main id="main">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <p class="eyebrow">Embedded systems security</p>
-          <h1>Securing the devices that power <span>our world.</span></h1>
-          <p class="hero-copy">Independent cybersecurity research and consulting for firmware, IoT products, embedded Linux and low-level technologies.</p>
-          <div class="button-row">
-            <a class="button" href="services.html">Explore services</a>
-            <a class="button button--ghost" href="contact.html">Discuss a project</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="SALOMON, accueil">
+      <img src="assets/logo.svg" alt="" width="40" height="40">
+      <span>
+        <span class="brand-name">SALOM<span>O</span>N</span>
+        <span class="brand-tag">Sécurité firmware &amp; conformité CRA</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+      <a href="index.html" aria-current="page">Accueil</a>
+      <a href="offres.html">Offres</a>
+      <a href="methode.html">Méthode</a>
+      <a href="secteurs.html">Secteurs</a>
+      <a href="entreprise.html">Entreprise</a>
+      <a href="contact.html">Contact</a>
+      <a class="nav-cta" href="contact.html">Nous écrire</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="hero-kicker">Groupe Citadel · Sécurité bas niveau</span>
+      <h1>La sécurité du firmware, <em>prouvée</em>, pas promise.</h1>
+      <p class="lead">
+        Nous auditons ce que les scanners ne voient pas : firmware, noyaux, pilotes,
+        protocoles et objets connectés. Inventaire logiciel réel, vulnérabilités
+        corrélées hors ligne, preuves datées et hachées — dans un rapport lisible
+        par vos ingénieurs comme par vos auditeurs.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="offres.html">Découvrir les offres</a>
+        <a class="btn btn-ghost" href="methode.html">Comprendre la méthode</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>4 <span>offres</span></strong><small>Du pré-audit au reverse engineering</small></div>
+        <div><strong>100 % <span>local</span></strong><small>Aucun firmware envoyé à un tiers</small></div>
+        <div><strong>CRA <span>· ETSI</span></strong><small>Grilles de conformité opposables</small></div>
+        <div><strong>Preuves <span>hachées</span></strong><small>Journal d'audit vérifiable</small></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust">
+    <div class="wrap">
+      <span>Analyse hors ligne</span>
+      <span>SBOM CycloneDX</span>
+      <span>Rapport PDF client</span>
+      <span>Secrets jamais affichés en clair</span>
+      <span>Intrusion uniquement sur autorisation écrite</span>
+    </div>
+  </div>
+
+  <section class="section section-white">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Périmètre technique</span>
+        <h2>Ce que nous auditons réellement</h2>
+        <p>Le firmware n'est qu'un cas particulier. Nous couvrons toute la chaîne bas niveau : du binaire au protocole, du pilote au format de mise à jour.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card reveal">
+          <span class="num">01</span>
+          <h3>Firmware &amp; images</h3>
+          <p>Extraction récursive, systèmes de fichiers, scripts, secrets, clés, mécanismes de mise à jour et de signature.</p>
+        </article>
+        <article class="card reveal">
+          <span class="num">02</span>
+          <h3>Noyaux &amp; pilotes</h3>
+          <p>Modules noyau, protections binaires, surfaces d'attaque exposées, composants tiers et versions réelles.</p>
+        </article>
+        <article class="card reveal">
+          <span class="num">03</span>
+          <h3>Protocoles &amp; radio</h3>
+          <p>Flux réseau, MQTT, Modbus, UPnP, interfaces d'administration, authentification et chiffrement.</p>
+        </article>
+        <article class="card reveal">
+          <span class="num">04</span>
+          <h3>Binaires &amp; applications</h3>
+          <p>ELF, PE, APK, bytecode : désassemblage, flux de données, protections, chaînes et endpoints exposés.</p>
+        </article>
+        <article class="card reveal">
+          <span class="num">05</span>
+          <h3>Cryptographie embarquée</h3>
+          <p>Algorithmes faibles, clés codées en dur, magasins de clés, générateurs prévisibles, formats propriétaires.</p>
+        </article>
+        <article class="card reveal">
+          <span class="num">06</span>
+          <h3>Conformité &amp; preuves</h3>
+          <p>SBOM, CVE corrélées hors ligne, ETSI EN 303 645, IEC 62443, licences, rapport et journal d'audit.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-paper" id="offres">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Offres</span>
+        <h2>Quatre niveaux d'intervention, jamais mélangés</h2>
+        <p>Chaque offre donne un livrable distinct. Vous choisissez le niveau de preuve dont vous avez besoin — pas un catalogue indifférencié.</p>
+      </div>
+      <div class="grid grid-4">
+        <article class="offer reveal">
+          <h3>Pré-audit CRA <span class="tag tag-soft">1</span></h3>
+          <p class="price-note">État des lieux rapide et opposable</p>
+          <ul class="checks">
+            <li>Extraction et inventaire</li>
+            <li>SBOM et CVE hors ligne</li>
+            <li>Secrets et crypto</li>
+            <li>Score de conformité</li>
+          </ul>
+          <a class="btn btn-line" href="offres.html#preaudit">Détail de l'offre</a>
+        </article>
+        <article class="offer reveal">
+          <h3>Audit approfondi <span class="tag tag-soft">2</span></h3>
+          <p class="price-note">Pré-audit + revue experte</p>
+          <ul class="checks">
+            <li>Revue manuelle ciblée</li>
+            <li>Analyse des surfaces critiques</li>
+            <li>Scénarios d'attaque théoriques</li>
+            <li>Plan de remédiation</li>
+          </ul>
+          <a class="btn btn-line" href="offres.html#approfondi">Détail de l'offre</a>
+        </article>
+        <article class="offer featured reveal">
+          <h3>Intrusion autorisée <span class="tag tag-gold">3</span></h3>
+          <p class="price-note">Preuve minimale, cadre contractuel</p>
+          <ul class="checks">
+            <li>Périmètre signé</li>
+            <li>Tests contrôlés</li>
+            <li>Règles d'arrêt</li>
+            <li>Rapport et retest</li>
+          </ul>
+          <a class="btn btn-dark" href="offres.html#intrusion">Détail de l'offre</a>
+        </article>
+        <article class="offer reveal">
+          <h3>Reverse engineering <span class="tag tag-soft">4</span></h3>
+          <p class="price-note">Comprendre un système opaque</p>
+          <ul class="checks">
+            <li>Firmware et binaires</li>
+            <li>Noyaux et pilotes</li>
+            <li>Protocoles propriétaires</li>
+            <li>Crypto et formats</li>
+          </ul>
+          <a class="btn btn-line" href="offres.html#reverse">Détail de l'offre</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white">
+    <div class="wrap">
+      <div class="manifesto">
+        <div class="reveal">
+          <span class="eyebrow">Notre règle</span>
+          <blockquote>
+            Aucun constat n'est publié s'il n'est pas reproductible. Aucune action réseau n'est exécutée sans autorisation écrite.
+            <footer>Principe d'engagement SALOMON</footer>
+          </blockquote>
+        </div>
+        <div class="reveal">
+          <h2 class="mt-0">La preuve avant la promesse</h2>
+          <p>Un rapport d'audit n'est pas un catalogue de bonnes intentions. Chaque constat porte son emplacement, sa méthode de détection, son niveau de confiance et, quand il existe, sa preuve.</p>
+          <p>Les secrets ne sont jamais reproduits en clair. Les résultats non confirmés sont marqués comme tels. Les outils absents sont signalés « non exécutés », jamais simulés.</p>
+          <a class="btn btn-line" href="methode.html">Voir la méthode complète</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tint">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Méthode</span>
+        <h2>Un déroulé en quatre temps</h2>
+        <p>Un cadre stable, du cadrage contractuel à la restitution, avec des points de contrôle à chaque étape.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div>
+            <h3>Cadrer et autoriser</h3>
+            <p>Périmètre écrit, cibles, règles d'arrêt, fenêtre d'intervention. Rien ne commence sans autorisation explicite.</p>
           </div>
         </div>
-        <div class="hero-visual" aria-label="Abstract embedded system architecture diagram">
-          <svg class="chip-illustration" viewBox="0 0 360 360" fill="none" aria-hidden="true">
-            <circle cx="180" cy="180" r="132" stroke="#36A3FF" stroke-opacity=".22" stroke-dasharray="5 8"/>
-            <circle cx="180" cy="180" r="96" stroke="#36A3FF" stroke-opacity=".35"/>
-            <rect x="118" y="118" width="124" height="124" rx="8" fill="#101827" stroke="#36A3FF" stroke-width="2"/>
-            <rect x="146" y="146" width="68" height="68" rx="5" fill="#080D16" stroke="#F5F7FA" stroke-opacity=".55"/>
-            <path d="M118 140H82M118 162H82M118 184H82M118 206H82M118 228H82M278 140h-36M278 162h-36M278 184h-36M278 206h-36M278 228h-36M140 118V82M162 118V82M184 118V82M206 118V82M228 118V82M140 278v-36M162 278v-36M184 278v-36M206 278v-36M228 278v-36" stroke="#36A3FF" stroke-width="2"/>
-            <circle cx="180" cy="180" r="9" fill="#36A3FF"/>
-            <path d="M180 180 232 128M180 180l52 52M180 180l-52 52M180 180l-52-52" stroke="#36A3FF" stroke-opacity=".6"/>
-          </svg>
+        <div class="step reveal">
+          <div>
+            <h3>Extraire et inventorier</h3>
+            <p>Extraction récursive, SBOM réel, composants et versions, secrets, crypto, endpoints et protections.</p>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div>
+            <h3>Analyser et corréler</h3>
+            <p>Corrélation CVE hors ligne, revue manuelle des surfaces critiques, chaînes d'exploitation théoriques.</p>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div>
+            <h3>Restituer et remédier</h3>
+            <p>Rapport PDF client, preuves hachées, plan de remédiation priorisé, puis retest sur version corrigée.</p>
+          </div>
         </div>
       </div>
-    </section>
-
-    <div class="container stats" aria-label="Research focus areas">
-      <div class="stat"><strong>Firmware</strong><span>Static and dynamic analysis</span></div>
-      <div class="stat"><strong>Hardware</strong><span>Device and interface assessment</span></div>
-      <div class="stat"><strong>Low level</strong><span>Reverse engineering and research</span></div>
     </div>
+  </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="section-heading reveal">
-          <p class="eyebrow">Core expertise</p>
-          <h2>Technical depth across the device stack.</h2>
-          <p>From silicon-adjacent software to deployed firmware, SALOMON examines the components and trust boundaries that conventional application security often misses.</p>
+  <section class="section section-dark">
+    <div class="wrap">
+      <div class="grid grid-2" style="align-items: center; gap: 2.4rem;">
+        <div class="reveal">
+          <span class="eyebrow">Garde-fous</span>
+          <h2>Une analyse locale, traçable, bornée</h2>
+          <p>Vos firmwares ne quittent pas votre infrastructure d'analyse. Les outils externes ne sont jamais installés ni lancés automatiquement. Chaque action sensible est journalisée.</p>
+          <ul class="checks mt-2">
+            <li>Journal d'audit chaîné (SHA-256) et signé quand GPG est disponible</li>
+            <li>Politique de périmètre fail-closed : hors scope, refus</li>
+            <li>Budgets de temps et de volume sur chaque étape</li>
+            <li>Aucune exécution d'exploit sans validation explicite</li>
+          </ul>
         </div>
-        <div class="grid-3">
-          <article class="card reveal">
-            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8v8H8zM2 9h2M2 15h2M20 9h2M20 15h2M9 2v2M15 2v2M9 20v2M15 20v2"/></svg></div>
-            <h3>Firmware & Embedded</h3>
-            <p>Assessment of firmware images, embedded software and update mechanisms across operating conditions.</p>
-            <a class="card-link" href="services.html#firmware">View capability</a>
-          </article>
-          <article class="card reveal">
-            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div>
-            <h3>IoT & Connected Devices</h3>
-            <p>Attack surface analysis spanning device functions, protocols, interfaces and supporting software components.</p>
-            <a class="card-link" href="services.html#iot">View capability</a>
-          </article>
-          <article class="card reveal">
-            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
-            <h3>Binary Analysis</h3>
-            <p>Reverse engineering, disassembly and vulnerability research for proprietary and compiled low-level code.</p>
-            <a class="card-link" href="services.html#binary">View capability</a>
-          </article>
+        <div class="metrics reveal">
+          <div class="metric"><strong>0</strong><small>firmware transmis à un service tiers</small></div>
+          <div class="metric"><strong>1</strong><small>journal d'audit par mission</small></div>
+          <div class="metric"><strong>3</strong><small>niveaux de preuve : statique, contrôlé, confirmé</small></div>
+          <div class="metric"><strong>4</strong><small>formats de livrables : PDF, SBOM, SARIF, STIX</small></div>
+          <div class="metric"><strong>∞</strong><small>réutilisation des preuves pour vos audits suivants</small></div>
+          <div class="metric"><strong>100 %</strong><small>des constats rattachés à une preuve ou marqués non confirmés</small></div>
         </div>
       </div>
-    </section>
-
-    <section class="section section--tinted">
-      <div class="container">
-        <div class="section-heading reveal">
-          <p class="eyebrow">How we work</p>
-          <h2>Evidence-led from discovery to remediation.</h2>
-        </div>
-        <div class="grid-3 process">
-          <article class="card process-card reveal"><h3>Characterize</h3><p>Define architecture, threat assumptions, components, interfaces and the intended security boundaries.</p></article>
-          <article class="card process-card reveal"><h3>Investigate</h3><p>Apply targeted analysis using source review, reverse engineering and controlled runtime testing.</p></article>
-          <article class="card process-card reveal"><h3>Improve</h3><p>Translate technical findings into actionable priorities, remediation guidance and verification plans.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-sm">
-      <div class="container">
-        <div class="cta-band reveal">
-          <div><h2>Have a device or firmware security challenge?</h2><p>Start with a focused technical discussion.</p></div>
-          <a class="button" href="contact.html">Start a conversation</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand"><a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 4 42 14v20L24 44 6 34V14Z" stroke="currentColor" stroke-width="2"/><path d="M24 13v22M15 18l18 12M33 18 15 30" stroke="currentColor" stroke-width="1.5"/></svg><span>SALOMON</span></a><p>Embedded systems security research and consulting.</p></div>
-        <div class="footer-col"><h2>Explore</h2><a href="services.html">Services</a><a href="research.html">Research</a><a href="compliance.html">Compliance</a></div>
-        <div class="footer-col"><h2>Company</h2><a href="about.html">About</a><a href="contact.html">Contact</a></div>
-      </div>
-      <div class="footer-bottom"><span>© <span data-year></span> SALOMON</span><span>Independent security research</span></div>
     </div>
-  </footer>
+  </section>
+
+  <section class="section section-white">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Questions fréquentes</span>
+        <h2>Ce que les décideurs nous demandent</h2>
+      </div>
+      <details class="faq reveal">
+        <summary>Faut-il nous séparer de nos firmwares ?</summary>
+        <p>Non. L'analyse est réalisée localement, sur votre infrastructure ou dans un environnement d'analyse convenu. Aucun firmware n'est transmis à un service tiers.</p>
+      </details>
+      <details class="faq reveal">
+        <summary>Le rapport est-il exploitable par un auditeur externe ?</summary>
+        <p>Le rapport PDF est structuré pour être lu par vos équipes techniques comme par un auditeur : constats datés, preuves hachées, niveaux de confiance, références CWE/CVE et grilles ETSI/IEC.</p>
+      </details>
+      <details class="faq reveal">
+        <summary>Proposez-vous des tests d'intrusion sur les équipements ?</summary>
+        <p>Oui, dans le cadre de l'offre intrusion autorisée : périmètre signé, règles d'arrêt, preuve minimale et aucune action hors scope. Sans autorisation écrite, nous nous limitons à l'analyse statique.</p>
+      </details>
+      <details class="faq reveal">
+        <summary>Que se passe-t-il si un outil n'est pas disponible ?</summary>
+        <p>L'étape est signalée comme non exécutée et un repli interne est utilisé lorsqu'il existe. Nous ne présentons jamais un résultat non obtenu comme un résultat positif ou négatif.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <div>
+        <h2>Un firmware à auditer ?</h2>
+        <p>Décrivez la cible et le niveau de preuve attendu. Nous revenons vers vous avec un périmètre et un livrable clairs.</p>
+      </div>
+      <div class="hero-actions" style="margin: 0;">
+        <a class="btn btn-primary" href="contact.html">Nous contacter</a>
+        <a class="btn btn-ghost" href="mailto:salomon.research@gmail.com">salomon.research@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html" aria-label="SALOMON, accueil">
+          <img src="assets/logo.svg" alt="" width="36" height="36">
+          <span>
+            <span class="brand-name">SALOM<span>O</span>N</span>
+            <span class="brand-tag">Groupe Citadel</span>
+          </span>
+        </a>
+        <p>Sécurité firmware, conformité CRA et recherche bas niveau. Analyse locale, preuves vérifiables.</p>
+      </div>
+      <div>
+        <h4>Offres</h4>
+        <ul>
+          <li><a href="offres.html#preaudit">Pré-audit CRA</a></li>
+          <li><a href="offres.html#approfondi">Audit approfondi</a></li>
+          <li><a href="offres.html#intrusion">Intrusion autorisée</a></li>
+          <li><a href="offres.html#reverse">Reverse engineering</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Société</h4>
+        <ul>
+          <li><a href="entreprise.html">Entreprise</a></li>
+          <li><a href="methode.html">Méthode</a></li>
+          <li><a href="secteurs.html">Secteurs</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+33146642975">01 46 64 29 75</a></li>
+          <li><a href="tel:+33148667185">01 48 66 71 85</a></li>
+          <li><a href="mailto:salomon.research@gmail.com">salomon.research@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> SALOMON — Groupe Citadel. Tous droits réservés.</span>
+      <span>Site vitrine sans cookie ni traceur.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
 </body>
 </html>
